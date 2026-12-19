@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yassine Gazzah — OpenShift & Cloud Native Architect | SME</title>
+  <meta name="description" content="Executive portfolio of Yassine Gazzah: OpenShift & Cloud Native Architect, Kubestronaut, 3x RHCA, 3x SCA, and Official Certified Instructor (Red Hat, Linux Foundation, SUSE)." />
+
+  <!-- Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            alabaster: '#F8F7F4',
+            surface: '#FFFFFF',
+            ink: '#0F172A',
+            muted: '#475569',
+            hairline: '#E2E0DA',
+            crimson: '#EE0000',
+            crimsonDark: '#B91C1C',
+          },
+          boxShadow: {
+            editorial: '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Editorial Architectural Tokens & Print Rules */
+    :root {
+      --bg-canvas: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --ink-primary: #0F172A;
+      --ink-secondary: #475569;
+      --border-hairline: #E2E0DA;
+      --accent-crimson: #EE0000;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grid-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle reveal transition */
+    .drawer-backdrop {
+      backdrop-filter: blur(4px);
+    }
+
+    /* Print-friendly Executive CV Styling */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 10pt;
+      }
+      .no-print,
+      header,
+      #mission-drawer,
+      #project-modal,
+      #toast-banner {
+        display: none !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+      }
+      .shadow-editorial,
+      .border {
+        box-shadow: none !important;
+      }
+      section {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-red-100 selection:text-red-900">
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" role="status" aria-live="polite"
+       class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs font-mono px-4 py-2.5 rounded-lg shadow-lg border border-slate-700 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <!-- Sticky Minimal Top Navigation -->
+  <header class="sticky top-0 z-40 bg-alabaster/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <span class="w-2.5 h-2.5 rounded-sm bg-crimson shrink-0 group-hover:bg-crimsonDark transition-colors"></span>
+        <span class="font-semibold tracking-tight text-sm sm:text-base text-ink truncate">Yassine Gazzah</span>
+        <span class="hidden md:inline-block font-mono text-[11px] text-muted border-l border-hairline pl-2.5">SME · CLOUD NATIVE</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 text-sm text-muted">
+        <a href="#expertise" class="hover:text-ink transition-colors" data-i18n="nav_expertise">Expertise</a>
+        <a href="#projects" class="hover:text-ink transition-colors" data-i18n="nav_projects">Projects</a>
+        <a href="#certifications" class="hover:text-ink transition-colors" data-i18n="nav_certifications">Certifications</a>
+        <a href="#references" class="hover:text-ink transition-colors" data-i18n="nav_references">References</a>
+        <a href="#contact" class="hover:text-ink transition-colors" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Bilingual Toggle EN / FR -->
+        <div class="inline-flex rounded-lg border border-hairline bg-white p-0.5 text-xs font-mono" role="group" aria-label="Language toggle">
+          <button id="lang-en" type="button" onclick="setLanguage('en')"
+                  class="px-2.5 py-1 rounded-md font-medium bg-ink text-white transition-colors">EN</button>
+          <button id="lang-fr" type="button" onclick="setLanguage('fr')"
+                  class="px-2.5 py-1 rounded-md font-medium text-muted hover:text-ink transition-colors">FR</button>
+        </div>
+
+        <button type="button" onclick="window.print()"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hairline bg-white hover:border-slate-400 text-xs font-medium text-ink transition-colors">
+          <span data-i18n="nav_print">Print CV</span>
+        </button>
+
+        <a href="#contact"
+           class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-xs font-medium transition-colors">
+          <span data-i18n="nav_engage">Engage</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- 1. Executive Hero Section -->
+    <section class="py-12 sm:py-16 lg:py-20 border-b border-hairline">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Column: Narrative & Credentials -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-hairline text-xs font-mono text-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+            <span data-i18n="hero_eyebrow">SUBJECT MATTER EXPERT · OPENSHIFT, KUBERNETES &amp; AAP</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-ink leading-[1.08]">
+            <span data-i18n="hero_title_1">Mission-critical Cloud Native architectures,</span>
+            <span class="text-crimsonDark" data-i18n="hero_title_2">engineered from blueprint to MCO.</span>
+          </h1>
+
+          <p id="hero-summary" class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl" data-i18n="hero_summary">
+            OpenShift &amp; Cloud Native Architect (3× RHCA, Kubestronaut, 3× SCA) with 9+ years across LinSoft and SagemCom delivering high-availability Kubernetes, RHOSO 18.0, OpenShift Virtualization, GitOps, and Ansible Automation Platform engagements across Africa, the Middle East, Europe, and Canada.
+          </p>
+
+          <!-- Key Credential Badges -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-md bg-white border border-hairline text-xs font-mono font-medium text-ink">3× RHCA</span>
+            <span class="px-3 py-1.5 rounded-md bg-white border border-hairline text-xs font-mono font-medium text-ink">KUBESTRONAUT</span>
+            <span class="px-3 py-1.5 rounded-md bg-white border border-hairline text-xs font-mono font-medium text-ink">3× SCA / SCDS</span>
+            <span class="px-3 py-1.5 rounded-md bg-red-50 border border-red-200 text-xs font-mono font-medium text-crimsonDark" data-i18n="badge_instructor">OFFICIAL CERTIFIED INSTRUCTOR</span>
+            <span class="px-3 py-1.5 rounded-md bg-white border border-hairline text-xs font-mono text-muted">9+ YRS EXP</span>
+          </div>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
+            <a href="#contact"
+               class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-sm font-medium transition-colors">
+              <span data-i18n="cta_inquiry">Start Mission Brief</span>
+            </a>
+            <button type="button" onclick="window.print()"
+                    class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-hairline text-ink text-sm font-medium transition-colors">
+              <span data-i18n="cta_cv">Download / Print CV</span>
+            </button>
+            <button type="button" onclick="copyEmail()"
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-transparent hover:border-hairline text-sm font-mono text-muted hover:text-ink transition-colors">
+              <span>yassine.gazzah.yg@gmail.com</span>
+            </button>
+          </div>
+
+          <!-- Executive Metrics Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-hairline tabular-nums">
+            <div>
+              <div class="text-2xl font-semibold text-ink">9+</div>
+              <div class="text-xs text-muted" data-i18n="metric_exp">Years Enterprise Delivery</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold text-ink">3×</div>
+              <div class="text-xs text-muted" data-i18n="metric_rhca">RHCA Tracks (RHEL/AAP/OCP)</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold text-ink">6/6</div>
+              <div class="text-xs text-muted" data-i18n="metric_k8s">CNCF Kubestronaut Track</div>
+            </div>
+            <div>
+              <div class="text-2xl font-semibold text-ink">4</div>
+              <div class="text-xs text-muted" data-i18n="metric_regions">Regions (MEA, EU, CA)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Architectural Terminal / Cluster Status Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-xl bg-slate-950 text-slate-100 border border-slate-800 shadow-editorial overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 bg-slate-900/90">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="ml-2 font-mono text-[11px] text-slate-400">sme-profile@openshift-prod:~</span>
+              </div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 bg-emerald-950/70 border border-emerald-800/60 px-2 py-0.5 rounded">READY</span>
+            </div>
+
+            <div class="p-5 font-mono text-xs leading-relaxed space-y-3.5">
+              <div class="flex justify-between text-slate-400">
+                <span>$ oc get sme-spec yassine.gazzah</span>
+                <span class="text-slate-500">2026.Q4</span>
+              </div>
+              <div class="rounded-lg bg-slate-900/80 border border-slate-800 p-3.5 space-y-2">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">PRIMARY_ROLE</span>
+                  <span class="text-white">Cloud Native Architect</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">ACTIVE_ENGAGEMENT</span>
+                  <span class="text-sky-300">LinSoft · ANCE (OCP Virt)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">STACK_FOCUS</span>
+                  <span class="text-amber-300">OCP · RHOSO 18 · AAP · GitOps</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">AUTHORIZED_TRAINER</span>
+                  <span class="text-emerald-300">Red Hat · LF · SUSE</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">LANGUAGES</span>
+                  <span class="text-slate-200">AR · FR · EN</span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-slate-400">Production HA &amp; DR Readiness</span>
+                  <span class="text-emerald-400">99.99% SLA</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full w-[98%] bg-gradient-to-r from-red-500 to-emerald-400 rounded-full"></div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                <span>Pre-Sales · PoC · N2/N3 · MCO/MCS</span>
+                <a href="#projects" class="text-red-400 hover:text-red-300 underline underline-offset-4">Inspect cases →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Top 20 Technical Skills & Expertise Matrix -->
+    <section id="expertise" class="py-14 sm:py-16 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-crimsonDark mb-2" data-i18n="sec_exp_kicker">01 / Technical Matrix</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="sec_exp_title">Top 20 Core Technical Skills</h2>
+          <p class="text-sm sm:text-base text-muted mt-1.5 max-w-2xl" data-i18n="sec_exp_sub">
+            Ranked by enterprise delivery depth, certification backing, and architectural differentiation across regulated sectors.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div id="skill-filters" class="flex flex-wrap gap-1.5 no-print" role="tablist" aria-label="Skill categories"></div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 3. Filterable Projects & Enterprise Case Studies Timeline -->
+    <section id="projects" class="py-14 sm:py-16 border-b border-hairline">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-crimsonDark mb-2" data-i18n="sec_proj_kicker">02 / Case Studies &amp; Timeline</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="sec_proj_title">Enterprise Projects &amp; Engagements</h2>
+          <p class="text-sm sm:text-base text-muted mt-1.5 max-w-2xl" data-i18n="sec_proj_sub">
+            Select any engagement to open the technical scope, architecture stack, and operational deliverables.
+          </p>
+        </div>
+
+        <!-- Search & Sector Filter -->
+        <div class="flex flex-col sm:flex-row gap-3 no-print">
+          <input id="project-search" type="search" placeholder="Search client, stack, role..."
+                 aria-label="Search projects"
+                 class="w-full sm:w-64 px-3.5 py-2 rounded-lg bg-white border border-hairline text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-slate-500" />
+          <select id="project-sector" aria-label="Filter by sector"
+                  class="px-3.5 py-2 rounded-lg bg-white border border-hairline text-sm text-ink focus:outline-none focus:border-slate-500">
+            <option value="all">All Sectors</option>
+            <option value="Public & Defense">Public &amp; Defense</option>
+            <option value="Telecoms">Telecoms</option>
+            <option value="Banking & Finance">Banking &amp; Finance</option>
+            <option value="Enablement & R&D">Enablement &amp; R&amp;D</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="projects-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 4. Certifications & Official Training Catalog -->
+    <section id="certifications" class="py-14 sm:py-16 border-b border-hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-crimsonDark mb-2" data-i18n="sec_cert_kicker">03 / Credentials &amp; Pedagogy</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="sec_cert_title">Certifications &amp; Authorized Courses</h2>
+          <p class="text-sm sm:text-base text-muted mt-1.5 max-w-2xl" data-i18n="sec_cert_sub">
+            Verified vendor credentials and official courses delivered across Red Hat, Linux Foundation, and SUSE catalogs.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+          <div class="inline-flex rounded-lg border border-hairline bg-white p-1 text-xs font-medium" role="tablist">
+            <button type="button" data-cert-tab="certs" onclick="setCertTab('certs')"
+                    class="cert-tab-btn px-3.5 py-1.5 rounded-md bg-ink text-white">Certifications</button>
+            <button type="button" data-cert-tab="courses" onclick="setCertTab('courses')"
+                    class="cert-tab-btn px-3.5 py-1.5 rounded-md text-muted hover:text-ink">Authorized Courses</button>
+          </div>
+          <input id="cert-search" type="search" placeholder="Filter RHCA, CKA, AU374, DO280..."
+                 aria-label="Filter certifications or courses"
+                 class="w-full sm:w-60 px-3.5 py-2 rounded-lg bg-white border border-hairline text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-slate-500" />
+        </div>
+      </div>
+
+      <div id="cert-content"></div>
+    </section>
+
+    <!-- 5. Global Client References Strip -->
+    <section id="references" class="py-14 sm:py-16 border-b border-hairline">
+      <div class="mb-8">
+        <div class="font-mono text-xs uppercase tracking-wider text-crimsonDark mb-2" data-i18n="sec_ref_kicker">04 / Client Footprint</div>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="sec_ref_title">Global References</h2>
+        <p class="text-sm sm:text-base text-muted mt-1.5" data-i18n="sec_ref_sub">
+          Africa, Middle East, Europe, and Canada — banking, sovereign institutions, telecom operators, and enterprise industry.
+        </p>
+      </div>
+
+      <div id="references-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 6. Contact & Mission Brief Builder -->
+    <section id="contact" class="py-14 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="font-mono text-xs uppercase tracking-wider text-crimsonDark" data-i18n="sec_contact_kicker">05 / Engagement Desk</div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="sec_contact_title">Consulting &amp; Training Inquiry</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed" data-i18n="sec_contact_sub">
+            Available for executive architecture reviews, RHOSO 18.0 &amp; OpenShift Virtualization migrations, AAP industrialization, PoCs, and official instructor-led cohorts.
+          </p>
+
+          <div class="rounded-xl bg-white border border-hairline p-5 space-y-3.5 shadow-editorial">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-mono uppercase text-muted">Direct Email</div>
+                <div class="text-sm font-mono font-medium text-ink">yassine.gazzah.yg@gmail.com</div>
+              </div>
+              <button type="button" onclick="copyEmail()"
+                      class="no-print px-3 py-1.5 rounded-md border border-hairline hover:border-slate-400 text-xs font-medium text-ink transition-colors">
+                Copy
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-hairline flex flex-wrap gap-2 text-xs font-mono">
+              <a href="#contact" onclick="showToast('LinkedIn profile placeholder — update URL before publishing')"
+                 class="px-3 py-1.5 rounded-md bg-alabaster border border-hairline text-ink hover:border-slate-400">LinkedIn Profile ↗</a>
+              <a href="#contact" onclick="showToast('Credly badges placeholder — update URL before publishing')"
+                 class="px-3 py-1.5 rounded-md bg-alabaster border border-hairline text-ink hover:border-slate-400">Credly Badges ↗</a>
+              <span class="px-3 py-1.5 rounded-md bg-alabaster border border-hairline text-muted">AR · FR · EN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Mission Brief Builder -->
+        <div class="lg:col-span-7 no-print">
+          <div class="rounded-xl bg-white border border-hairline p-6 shadow-editorial space-y-5">
+            <div class="flex items-center justify-between border-b border-hairline pb-4">
+              <div>
+                <h3 class="text-base font-semibold text-ink">Mission Brief Builder</h3>
+                <p class="text-xs text-muted">Generate a structured RFP / engagement brief ready to copy or email.</p>
+              </div>
+              <span class="font-mono text-[11px] text-crimsonDark bg-red-50 border border-red-200 px-2.5 py-1 rounded">SME SCOPE</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="brief-type" class="block text-xs font-mono text-muted mb-1.5">Engagement Type</label>
+                <select id="brief-type" onchange="updateBrief()"
+                        class="w-full px-3 py-2 rounded-lg border border-hairline bg-alabaster text-sm text-ink">
+                  <option value="Architecture Review">Architecture Review &amp; HLD/LLD</option>
+                  <option value="PoC">Proof of Concept (PoC) &amp; Sizing</option>
+                  <option value="AAP/OpenShift Delivery">AAP / OpenShift / RHOSO Delivery</option>
+                  <option value="Official Training">Official Training &amp; Certification Prep</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="brief-region" class="block text-xs font-mono text-muted mb-1.5">Delivery Mode / Region</label>
+                <select id="brief-region" onchange="updateBrief()"
+                        class="w-full px-3 py-2 rounded-lg border border-hairline bg-alabaster text-sm text-ink">
+                  <option value="Remote / EMEA &amp; Europe">Remote / EMEA &amp; Europe</option>
+                  <option value="On-site — Tunisia / Maghreb">On-site — Tunisia / Maghreb</option>
+                  <option value="On-site — Middle East (KSA / GCC)">On-site — Middle East (KSA / GCC)</option>
+                  <option value="Remote / Canada &amp; North America">Remote / Canada &amp; North America</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="brief-org" class="block text-xs font-mono text-muted mb-1.5">Organization / Sector</label>
+                <input id="brief-org" type="text" value="Enterprise / Banking / Telco" oninput="updateBrief()"
+                       class="w-full px-3 py-2 rounded-lg border border-hairline bg-alabaster text-sm text-ink" />
+              </div>
+              <div>
+                <label for="brief-timeline" class="block text-xs font-mono text-muted mb-1.5">Target Timeline</label>
+                <input id="brief-timeline" type="text" value="Q1 2027 · 4–8 weeks" oninput="updateBrief()"
+                       class="w-full px-3 py-2 rounded-lg border border-hairline bg-alabaster text-sm text-ink" />
+              </div>
+            </div>
+
+            <div>
+              <label for="brief-notes" class="block text-xs font-mono text-muted mb-1.5">Key Objectives &amp; Constraints</label>
+              <textarea id="brief-notes" rows="3" oninput="updateBrief()"
+                        class="w-full px-3 py-2 rounded-lg border border-hairline bg-alabaster text-sm text-ink">VMware to OpenShift Virtualization migration, GitOps with ArgoCD/Flux, RBAC/ACS hardening, and team enablement.</textarea>
+            </div>
+
+            <div class="rounded-lg bg-slate-950 text-slate-200 p-4 font-mono text-xs whitespace-pre-wrap leading-relaxed" id="brief-output"></div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="copyBrief()"
+                      class="px-4 py-2 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs font-medium transition-colors">
+                Copy Mission Brief
+              </button>
+              <a id="brief-mailto" href="#"
+                 class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-xs font-medium transition-colors">
+                Open in Mail Client ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-hairline bg-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="font-mono">Yassine Gazzah · OpenShift &amp; Cloud Native SME</div>
+      <div>3× RHCA · Kubestronaut · 3× SCA · Official Instructor (Red Hat, Linux Foundation, SUSE)</div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white border border-hairline rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-xl">
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-hairline sticky top-0 bg-white">
+        <div>
+          <div id="modal-meta" class="font-mono text-xs text-crimsonDark uppercase"></div>
+          <h3 id="modal-title" class="text-xl font-semibold text-ink mt-1"></h3>
+        </div>
+        <button type="button" onclick="closeProjectModal()" aria-label="Close modal"
+                class="px-2.5 py-1 rounded-md border border-hairline text-xs font-mono text-muted hover:text-ink">ESC</button>
+      </div>
+      <div id="modal-body" class="p-6 space-y-5 text-sm text-muted"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Bilingual Copy (EN / FR)
+    // =========================================================================
+    const I18N = {
+      en: {
+        nav_expertise: 'Expertise',
+        nav_projects: 'Projects',
+        nav_certifications: 'Certifications',
+        nav_references: 'References',
+        nav_contact: 'Contact',
+        nav_print: 'Print CV',
+        nav_engage: 'Engage',
+        hero_eyebrow: 'SUBJECT MATTER EXPERT · OPENSHIFT, KUBERNETES & AAP',
+        hero_title_1: 'Mission-critical Cloud Native architectures,',
+        hero_title_2: 'engineered from blueprint to MCO.',
+        hero_summary: 'OpenShift & Cloud Native Architect (3× RHCA, Kubestronaut, 3× SCA) with 9+ years across LinSoft and SagemCom delivering high-availability Kubernetes, RHOSO 18.0, OpenShift Virtualization, GitOps, and Ansible Automation Platform engagements across Africa, the Middle East, Europe, and Canada.',
+        badge_instructor: 'OFFICIAL CERTIFIED INSTRUCTOR',
+        cta_inquiry: 'Start Mission Brief',
+        cta_cv: 'Download / Print CV',
+        metric_exp: 'Years Enterprise Delivery',
+        metric_rhca: 'RHCA Tracks (RHEL/AAP/OCP)',
+        metric_k8s: 'CNCF Kubestronaut Track',
+        metric_regions: 'Regions (MEA, EU, CA)',
+        sec_exp_kicker: '01 / Technical Matrix',
+        sec_exp_title: 'Top 20 Core Technical Skills',
+        sec_exp_sub: 'Ranked by enterprise delivery depth, certification backing, and architectural differentiation across regulated sectors.',
+        sec_proj_kicker: '02 / Case Studies & Timeline',
+        sec_proj_title: 'Enterprise Projects & Engagements',
+        sec_proj_sub: 'Select any engagement to open the technical scope, architecture stack, and operational deliverables.',
+        sec_cert_kicker: '03 / Credentials & Pedagogy',
+        sec_cert_title: 'Certifications & Authorized Courses',
+        sec_cert_sub: 'Verified vendor credentials and official courses delivered across Red Hat, Linux Foundation, and SUSE catalogs.',
+        sec_ref_kicker: '04 / Client Footprint',
+        sec_ref_title: 'Global References',
+        sec_ref_sub: 'Africa, Middle East, Europe, and Canada — banking, sovereign institutions, telecom operators, and enterprise industry.',
+        sec_contact_kicker: '05 / Engagement Desk',
+        sec_contact_title: 'Consulting & Training Inquiry',
+        sec_contact_sub: 'Available for executive architecture reviews, RHOSO 18.0 & OpenShift Virtualization migrations, AAP industrialization, PoCs, and official instructor-led cohorts.'
+      },
+      fr: {
+        nav_expertise: 'Expertise',
+        nav_projects: 'Projets',
+        nav_certifications: 'Certifications',
+        nav_references: 'Références',
+        nav_contact: 'Contact',
+        nav_print: 'Imprimer CV',
+        nav_engage: 'Mission',
+        hero_eyebrow: 'EXPERT MÉTIER (SME) · OPENSHIFT, KUBERNETES & AAP',
+        hero_title_1: 'Architectures Cloud Native critiques,',
+        hero_title_2: 'du cadrage jusqu’au MCO / MCS.',
+        hero_summary: 'Architecte OpenShift & Cloud Native (3× RHCA, Kubestronaut, 3× SCA) avec 9+ ans d’expérience chez LinSoft et SagemCom : haute disponibilité Kubernetes, RHOSO 18.0, OpenShift Virtualization, GitOps et Ansible Automation Platform en Afrique, Moyen-Orient, Europe et Canada.',
+        badge_instructor: 'FORMATEUR OFFICIEL CERTIFIÉ',
+        cta_inquiry: 'Cadrer une mission',
+        cta_cv: 'Télécharger / Imprimer CV',
+        metric_exp: 'Années d’expérience',
+        metric_rhca: 'Parcours RHCA (RHEL/AAP/OCP)',
+        metric_k8s: 'Parcours CNCF Kubestronaut',
+        metric_regions: 'Zones (MEA, EU, CA)',
+        sec_exp_kicker: '01 / Matrice Technique',
+        sec_exp_title: 'Top 20 Compétences Techniques',
+        sec_exp_sub: 'Classées par profondeur de déploiement enterprise, certifications et différenciation en environnements réglementés.',
+        sec_proj_kicker: '02 / Études de Cas & Chronologie',
+        sec_proj_title: 'Projets & Missions Entreprise',
+        sec_proj_sub: 'Cliquez sur une mission pour consulter le périmètre technique, la stack et les livrables.',
+        sec_cert_kicker: '03 / Accréditations & Pédagogie',
+        sec_cert_title: 'Certifications & Cours Officiels',
+        sec_cert_sub: 'Certifications éditeurs et formations officielles animées sur les catalogues Red Hat, Linux Foundation et SUSE.',
+        sec_ref_kicker: '04 / Présence Client',
+        sec_ref_title: 'Références Internationales',
+        sec_ref_sub: 'Afrique, Moyen-Orient, Europe et Canada — banque, institutions publiques, télécoms et industrie.',
+        sec_contact_kicker: '05 / Bureau d’Études',
+        sec_contact_title: 'Conseil & Formation',
+        sec_contact_sub: 'Disponible pour revues d’architecture, migrations RHOSO 18.0 & OpenShift Virtualization, industrialisation AAP, PoC et sessions officielles.'
+      }
+    };
+
+    // =========================================================================
+    // 2. Top 20 Technical Skills Data
+    // =========================================================================
+    const SKILLS = [
+      { rank: '01', name: 'Red Hat OpenShift (HA & MCO)', cat: 'Cloud Native & K8s', proof: '3× RHCA · ODDO BHF, INWI, NUPCO, ANCE', desc: 'Multi-cluster architecture, bare-metal/VMware/Nutanix operations, upgrades, and MCO.' },
+      { rank: '02', name: 'Kubernetes Admin & Security', cat: 'Cloud Native & K8s', proof: 'Kubestronaut (CKA, CKAD, CKS)', desc: 'Production cluster scaling, admission hardening, network policies, and CNCF governance.' },
+      { rank: '03', name: 'Ansible & AAP', cat: 'Automation & IaC', proof: 'RHCA Ansible · AU294/374/467 · NEOM', desc: 'Enterprise automation platforms, execution environments, collections, and policy-driven IaC.' },
+      { rank: '04', name: 'OpenShift Virtualization', cat: 'Storage & Virtualization', proof: 'KubeVirt · MTV · ANCE', desc: 'VMware vSphere-to-OpenShift VM migrations, live continuity, and VM automation.' },
+      { rank: '05', name: 'OpenStack & RHOSO 18.0', cat: 'Storage & Virtualization', proof: 'Orange Tunisie · Orange Maroc', desc: 'Modernizing legacy OpenStack/Ceph stacks onto Red Hat OpenStack Services on OpenShift.' },
+      { rank: '06', name: 'GitOps (ArgoCD & FluxCD)', cat: 'Automation & IaC', proof: 'CGOA · LFS269', desc: 'Declarative delivery workflows, drift remediation, and auditable multi-env promotion.' },
+      { rank: '07', name: 'Red Hat Ceph & ODF', cat: 'Storage & Virtualization', proof: 'Ceph Specialist · DR', desc: 'Persistent HA storage classes, object/block/file topologies, and cross-site DR.' },
+      { rank: '08', name: 'Multi-Cluster Mgmt (RHACM)', cat: 'Cloud Native & K8s', proof: 'DO432 · NUPCO, INWI', desc: 'Centralized fleet governance, policy compliance, and inter-cluster disaster recovery.' },
+      { rank: '09', name: 'Container Security & DevSecOps', cat: 'Security & Ops', proof: 'RHACS · Trivy · Clair · CKS', desc: 'Runtime threat detection, RBAC, SELinux, supply-chain scanning, and hardening.' },
+      { rank: '10', name: 'SUSE Rancher & RKE2', cat: 'Cloud Native & K8s', proof: 'SCA · SCDS · RKE201v2', desc: 'Enterprise RKE2 lifecycle management and multi-engine Kubernetes operations.' },
+      { rank: '11', name: 'Linux Systems Engineering', cat: 'Security & Ops', proof: 'RHCA RHEL · SLES 15/16', desc: 'RHEL 6–10 & SLES administration, kernel tuning, and N2/N3 critical incident response.' },
+      { rank: '12', name: 'Red Hat Satellite', cat: 'Automation & IaC', proof: 'STB Bank · BCT · RH403', desc: 'Automated provisioning, content views, patch compliance, and subscription governance.' },
+      { rank: '13', name: 'Terraform & Vagrant', cat: 'Automation & IaC', proof: 'LinSoft R&D Lab', desc: 'Reproducible infrastructure provisioning and automated training lab topologies.' },
+      { rank: '14', name: 'CI/CD (Tekton, GitLab, Git)', cat: 'Automation & IaC', proof: 'OpenShift Pipelines', desc: 'Automated build/test/release pipelines and microservice delivery governance.' },
+      { rank: '15', name: 'Podman, Docker, CRI-O & Helm', cat: 'Cloud Native & K8s', proof: 'DO188 · DO288', desc: 'Rootless container builds, Helm packaging, and enterprise registry operations.' },
+      { rank: '16', name: 'Ingress, Mesh & Edge Routing', cat: 'Security & Ops', proof: 'HAProxy · Nginx · DNS/TLS', desc: 'Service Mesh traffic management, TLS lifecycle, load balancing, and egress control.' },
+      { rank: '17', name: 'Observability & Telemetry', cat: 'Security & Ops', proof: 'Prometheus · Grafana · ELK/Loki', desc: 'Metrics, centralized logging, AlertManager rules, and Centreon integration.' },
+      { rank: '18', name: 'Apache Kafka & MirrorMaker 2', cat: 'Storage & Virtualization', proof: 'NUPCO HA Streaming', desc: 'High-availability broker tuning and cross-cluster event replication.' },
+      { rank: '19', name: 'SQL / NoSQL & Object Stores', cat: 'Storage & Virtualization', proof: 'PostgreSQL · MongoDB · MinIO', desc: 'Production database administration, backup strategies, and S3-compatible storage.' },
+      { rank: '20', name: 'Pre-Sales, Architecture & SME Training', cat: 'Architecture & Training', proof: 'Red Hat · LF · SUSE', desc: 'PoC engineering, RFP qualification, executive architecture docs, and official instruction.' }
+    ];
+
+    const SKILL_CATEGORIES = [
+      'All',
+      'Cloud Native & K8s',
+      'Automation & IaC',
+      'Storage & Virtualization',
+      'Security & Ops',
+      'Architecture & Training'
+    ];
+
+    // =========================================================================
+    // 3. Projects & Case Studies Data
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: 'ance',
+        period: 'Oct 2026 – Present',
+        client: 'ANCE (Agence Nationale de Certification Électronique)',
+        role: 'OpenShift Consultant',
+        sector: 'Public & Defense',
+        location: 'Tunis, Tunisia · LinSoft',
+        summary: 'Deploying and securing OpenShift Virtualization and VMware vSphere-to-OpenShift migration strategies for critical national PKI/trust infrastructure.',
+        stack: ['Linux', 'OpenShift Virtualization', 'KubeVirt', 'VMware vSphere', 'MTV'],
+        deliverables: ['VM migration strategy preserving continuity', 'Hardened containerized workloads', 'N3 escalation & internal team enablement']
+      },
+      {
+        id: 'orange-tn',
+        period: 'Jul 2026 – Oct 2026',
+        client: 'Orange Tunisie',
+        role: 'OpenShift / OpenStack Architect',
+        sector: 'Telecoms',
+        location: 'Tunis, Tunisia · LinSoft',
+        summary: 'Target architecture and modernization from legacy OpenStack/Ceph Community to Red Hat OpenStack Services on OpenShift (RHOSO 18.0) with Ceph.',
+        stack: ['RHOSO 18.0', 'OpenStack Community', 'Ceph', 'OpenShift', 'Ansible'],
+        deliverables: ['Workload migration plan & execution', 'Consultant mentoring & architecture review', 'Runbooks & MCO/MCS operational manuals']
+      },
+      {
+        id: 'orange-ma',
+        period: 'Jul 2026 – Sep 2026',
+        client: 'Orange Maroc',
+        role: 'OpenShift / OpenStack Architect',
+        sector: 'Telecoms',
+        location: 'Casablanca, Morocco · LinSoft',
+        summary: 'End-to-end architecture and delivery leadership for RHOSO 18.0 telco network infrastructure with strict HA and latency validation.',
+        stack: ['RHOSO 18.0', 'OpenShift', 'RHEL', 'High Availability', 'Tech Lead'],
+        deliverables: ['HLD/LLD architecture dossiers', 'Junior consultant supervision', 'Post-deployment stabilization & handover']
+      },
+      {
+        id: 'inwi',
+        period: 'Jun 2026 – Oct 2026',
+        client: 'INWI',
+        role: 'OpenShift Expert',
+        sector: 'Telecoms',
+        location: 'Casablanca, Morocco · LinSoft',
+        summary: 'Advanced OpenShift MCO, Disaster Recovery testing, ODF storage, RHACM/RHACS integration, GitOps industrialization, and a 1-month training curriculum.',
+        stack: ['OpenShift', 'ODF', 'RHACM', 'RHACS', 'ArgoCD', 'Helm'],
+        deliverables: ['Tested DR & persistent HA storage', 'Declarative GitOps delivery pipeline', '1-month custom Cloud Native training program']
+      },
+      {
+        id: 'neom',
+        period: 'Feb 2025 – Mar 2025',
+        client: 'NEOM',
+        role: 'Automation Architect',
+        sector: 'Public & Defense',
+        location: 'Riyadh / Remote · LinSoft',
+        summary: 'Production deployment of Red Hat Ansible Automation Platform (AAP 2.4), playbook industrialization standards, and team enablement.',
+        stack: ['AAP v2.4', 'Ansible', 'Playbooks', 'IaC', 'Training'],
+        deliverables: ['Production AAP 2.4 topology', 'Industrialized automation standards', 'Hands-on workshops for autonomy']
+      },
+      {
+        id: 'oddo',
+        period: 'Aug 2024 – Dec 2024',
+        client: 'ODDO BHF',
+        role: 'OpenShift Consultant',
+        sector: 'Banking & Finance',
+        location: 'Tunis / Europe · LinSoft',
+        summary: 'Multi-cluster OpenShift/OKD deployments on VMware vSphere meeting banking security mandates, with HAProxy, RBAC, GitOps, Loki, and Centreon.',
+        stack: ['OpenShift', 'RHCOS', 'ArgoCD', 'OpenShift Pipelines', 'HAProxy', 'Prometheus', 'Grafana', 'Loki', 'MinIO'],
+        deliverables: ['Hardened banking clusters & upgrades', 'Developer containerization guidance', 'Unified observability & alerting']
+      },
+      {
+        id: 'ooredoo',
+        period: 'Jul 2024 – Aug 2024',
+        client: 'Ooredoo Tunisie',
+        role: 'Cloud Native Consultant',
+        sector: 'Telecoms',
+        location: 'Tunis, Tunisia · LinSoft',
+        summary: 'Bare-metal OpenShift virtualized clusters for multi-tenant isolation plus a 3-week technical enablement cycle.',
+        stack: ['OpenShift BareMetal', 'KubeVirt', 'Multi-Tenant', 'Training'],
+        deliverables: ['Isolated bare-metal cluster design', '3-week administration & ops curriculum']
+      },
+      {
+        id: 'zitouna',
+        period: 'Apr 2024 – Jul 2024',
+        client: 'Zitouna Bank',
+        role: 'OpenShift Consultant',
+        sector: 'Banking & Finance',
+        location: 'Tunis, Tunisia · LinSoft',
+        summary: 'Bare-metal OpenShift cluster deployment, proactive MCO, incident response, and a 5-week structured training track.',
+        stack: ['OpenShift', 'Bare Metal', 'HA', 'MCO', 'Training'],
+        deliverables: ['Production HA cluster stability', '5-week deep-dive banking ops training']
+      },
+      {
+        id: 'stb',
+        period: 'Oct 2023 – Dec 2023',
+        client: 'STB Bank',
+        role: 'Red Hat Satellite Consultant',
+        sector: 'Banking & Finance',
+        location: 'Tunis, Tunisia · LinSoft',
+        summary: 'Centralized Red Hat Satellite architecture for lifecycle management, automated patching, compliance, and team training.',
+        stack: ['Red Hat Satellite', 'RHEL', 'Patch Management', 'Provisioning'],
+        deliverables: ['Activation keys, repos & sync policies', 'Knowledge transfer & admin workshops']
+      },
+      {
+        id: 'tunisie-telecom',
+        period: 'Mar 2023 – Jun 2023',
+        client: 'Tunisie Telecom',
+        role: 'OpenShift Consultant',
+        sector: 'Telecoms',
+        location: 'Tunis, Tunisia · LinSoft',
+        summary: 'Container platform rollout, performance optimization, and comprehensive OpenShift operations training.',
+        stack: ['OpenShift', 'Containers', 'HA', 'Training'],
+        deliverables: ['Resilient container infrastructure', 'Autonomous ops team enablement']
+      },
+      {
+        id: 'nupco',
+        period: 'Apr 2022 – Oct 2022',
+        client: 'NUPCO',
+        role: 'OpenShift Consultant',
+        sector: 'Public & Defense',
+        location: 'Riyadh, KSA · LinSoft',
+        summary: 'Three OpenShift clusters on Nutanix integrated with RHACM, RHACS, ODF, and Apache Kafka with MirrorMaker 2 cross-cluster DR.',
+        stack: ['OpenShift', 'Nutanix', 'RHACM', 'RHACS', 'ODF', 'Kafka', 'MirrorMaker 2'],
+        deliverables: ['Multi-cluster HA & DR architecture', 'Tuned Kafka streaming replication']
+      },
+      {
+        id: 'bct',
+        period: 'Jan 2022 – Feb 2022',
+        client: 'Banque Centrale de Tunisie (BCT)',
+        role: 'Red Hat Satellite Consultant',
+        sector: 'Banking & Finance',
+        location: 'Tunis, Tunisia · LinSoft',
+        summary: 'Centralized Red Hat Satellite deployment for sovereign patch compliance, subscription management, and 1-week advanced training.',
+        stack: ['Red Hat Satellite', 'RHEL', 'Compliance', 'Automation'],
+        deliverables: ['Compliant lifecycle architecture', '1-week advanced Satellite workshop']
+      },
+      {
+        id: 'linsoft-lab',
+        period: 'Jan 2025 – Present',
+        client: 'LinSoft R&D — Pedagogical Platform',
+        role: 'Architect & Lead Instructor',
+        sector: 'Enablement & R&D',
+        location: 'Tunis, Tunisia · Internal',
+        summary: 'Automated Vagrant, Terraform, Bash, and Ansible lab provisioning for lightweight Kubernetes/OpenShift training environments.',
+        stack: ['Terraform', 'Vagrant', 'Ansible', 'Bash', 'Kubernetes', 'OpenShift'],
+        deliverables: ['Reproducible instructor lab pipelines', 'Faster trainee onboarding & flexibility']
+      },
+      {
+        id: 'sagemcom',
+        period: 'Aug 2019 – Mar 2021',
+        client: 'SagemCom (Siconia Platform)',
+        role: 'Linux Systems, Production & Automation Engineer',
+        sector: 'Enablement & R&D',
+        location: 'Tunis, Tunisia · SagemCom',
+        summary: 'End-to-end Linux administration, Ansible & CI/CD automation, PostgreSQL/MongoDB/Elasticsearch ops, Prometheus/Grafana monitoring, and container PoCs.',
+        stack: ['Linux', 'Ansible', 'GitLab', 'Nexus', 'PostgreSQL', 'MongoDB', 'Elasticsearch', 'Prometheus', 'Docker', 'Rancher'],
+        deliverables: ['Critical production MCO/MCS', 'CI/CD & monitoring automation', 'Siconia containerization PoC']
+      }
+    ];
+
+    // =========================================================================
+    // 4. Certifications & Authorized Courses Data
+    // =========================================================================
+    const CERTIFICATIONS = [
+      {
+        vendor: 'Red Hat',
+        badge: '3× RHCA',
+        items: [
+          'RHCA in Red Hat Enterprise Linux (RHCSA, RHCE, Ceph, Deployment & Systems Mgmt)',
+          'RHCA in Ansible (Windows Automation, Developing & Managing AAP)',
+          'RHCA in OpenShift (Virtualization, Data Foundation, ACS, RHACM, MultiCluster)',
+          'RHCE / RHCD / RHCA in Cloud-Native Applications, Microservices & API Management'
+        ]
+      },
+      {
+        vendor: 'Linux Foundation',
+        badge: 'Kubestronaut',
+        items: [
+          'Kubestronaut Status (Full CNCF Certification Track)',
+          'CKA (Certified Kubernetes Administrator)',
+          'CKAD (Certified Kubernetes Application Developer)',
+          'CKS (Certified Kubernetes Security Specialist)',
+          'KCNA, KCSA & CGOA (Certified GitOps Associate)'
+        ]
+      },
+      {
+        vendor: 'SUSE',
+        badge: '3× SCA / SCDS',
+        items: [
+          'SCA in SUSE Linux Enterprise Server 16',
+          'SCA in Rancher Kubernetes Engine 2 (RKE2)',
+          'SCDS in Rancher Kubernetes Engine 2',
+          'SCA in SUSE Rancher Prime'
+        ]
+      }
+    ];
+
+    const COURSES = [
+      {
+        track: 'Linux Systems & Satellite',
+        codes: ['RH124', 'RH134', 'RH199 (RHCSA Rapid Track)', 'RH403 (Satellite)', 'SLE201 (SLES 15)']
+      },
+      {
+        track: 'Automation & AAP (IaC)',
+        codes: ['AU294', 'AU374 (Developing AAP)', 'AU467 (Managing AAP)', 'DO336 (OCP Virt + Ansible)', 'DO346 (VM Migration)', 'DO417 (Windows)']
+      },
+      {
+        track: 'OpenShift, Kubernetes & GitOps',
+        codes: ['LFS458 (CKA)', 'LFD459 (CKAD)', 'LFS269 (Flux GitOps)', 'DO188', 'DO180', 'DO280', 'DO288', 'DO380', 'DO322', 'DO328 (Service Mesh)', 'DO430 (RHACS)', 'DO432 (RHACM)', 'RKE201v2']
+      },
+      {
+        track: 'OpenShift Virtualization & OpenStack',
+        codes: ['DO156', 'DO256', 'DO316', 'CL170 (OpenStack Control Plane)']
+      }
+    ];
+
+    // =========================================================================
+    // 5. Client References Data
+    // =========================================================================
+    const REFERENCES = [
+      {
+        sector: 'Banking & Insurance',
+        clients: [
+          'BNP Paribas', 'ODDO BHF', 'Lombard Odier (LU/CH)', 'Riyad Bank (KSA)',
+          'Bank Muscat', 'Banque Misr', 'MDI', 'BCT', 'Wifak Bank',
+          'BIAT', 'ATB', 'Banque Zitouna', 'Abeille Assurances', 'AKbank'
+        ]
+      },
+      {
+        sector: 'Public Institutions & Ministries',
+        clients: [
+          'Ministry of Defence (FR/EG)', 'Ministry of Justice (FR)', 'Ministry of Economy & Finance (FR)',
+          'Ministry of Education (FR)', 'La Poste (FR/TN)', 'Chamber of Deputies (LU)',
+          'City of Paris', 'ANID', 'NUPCO (KSA)'
+        ]
+      },
+      {
+        sector: 'Telecoms, Tech & Industry',
+        clients: [
+          'Orange (FR/MA/TN)', 'Bouygues Telecom', 'Ooredoo (TN/DZ)', 'Tunisie Telecom',
+          'Inwi (MA)', 'Airbus', 'Air France', 'STEG', 'STC', 'ELM', 'MNT Group', 'Turkcell'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 6. State & Rendering Functions
+    // =========================================================================
+    let currentLang = 'en';
+    let currentSkillCat = 'All';
+    let currentCertTab = 'certs';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('lang-en').className =
+        'px-2.5 py-1 rounded-md font-medium transition-colors ' +
+        (lang === 'en' ? 'bg-ink text-white' : 'text-muted hover:text-ink');
+      document.getElementById('lang-fr').className =
+        'px-2.5 py-1 rounded-md font-medium transition-colors ' +
+        (lang === 'fr' ? 'bg-ink text-white' : 'text-muted hover:text-ink');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+    }
+
+    function renderSkillFilters() {
+      const container = document.getElementById('skill-filters');
+      container.innerHTML = SKILL_CATEGORIES.map(cat => {
+        const active = cat === currentSkillCat;
+        return `<button type="button" onclick="setSkillCategory('${cat.replace(/'/g, "\\'")}')"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+            active
+              ? 'bg-ink text-white border-ink'
+              : 'bg-white text-muted border-hairline hover:text-ink hover:border-slate-400'
+          }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setSkillCategory(cat) {
+      currentSkillCat = cat;
+      renderSkillFilters();
+      renderSkills();
+    }
+
+    function renderSkills() {
+      const filtered = currentSkillCat === 'All'
+        ? SKILLS
+        : SKILLS.filter(s => s.cat === currentSkillCat);
+
+      document.getElementById('skills-grid').innerHTML = filtered.map(s => `
+        <article class="rounded-xl bg-white border border-hairline p-4 shadow-editorial flex flex-col justify-between gap-3 print-break-inside-avoid">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-semibold text-crimsonDark tabular-nums">#${s.rank}</span>
+              <span class="font-mono text-[10px] text-muted bg-alabaster border border-hairline px-2 py-0.5 rounded">${s.cat}</span>
+            </div>
+            <h3 class="text-sm font-semibold text-ink leading-snug">${s.name}</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="font-mono text-[11px] text-slate-600 pt-2.5 border-t border-hairline truncate" title="${s.proof}">
+            ${s.proof}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderProjects() {
+      const q = (document.getElementById('project-search').value || '').toLowerCase().trim();
+      const sector = document.getElementById('project-sector').value;
+
+      const filtered = PROJECTS.filter(p => {
+        const matchesSector = sector === 'all' || p.sector === sector;
+        const haystack = `${p.client} ${p.role} ${p.summary} ${p.stack.join(' ')} ${p.location}`.toLowerCase();
+        const matchesQuery = !q || haystack.includes(q);
+        return matchesSector && matchesQuery;
+      });
+
+      const container = document.getElementById('projects-list');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="rounded-xl bg-white border border-hairline p-8 text-center text-sm text-muted">No matching projects found.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => `
+        <article onclick="openProjectModal('${p.id}')"
+                 class="group cursor-pointer rounded-xl bg-white border border-hairline hover:border-slate-400 p-5 shadow-editorial transition-colors print-break-inside-avoid">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <span class="text-crimsonDark font-medium tabular-nums">${p.period}</span>
+                <span class="text-slate-300">·</span>
+                <span class="text-muted">${p.sector}</span>
+                <span class="text-slate-300">·</span>
+                <span class="text-muted">${p.location}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold text-ink group-hover:text-crimsonDark transition-colors">
+                ${p.client} <span class="font-normal text-muted">— ${p.role}</span>
+              </h3>
+            </div>
+            <span class="no-print text-xs font-mono text-muted group-hover:text-ink shrink-0">Scope →</span>
+          </div>
+          <p class="text-sm text-muted mt-2.5 leading-relaxed">${p.summary}</p>
+          <div class="flex flex-wrap gap-1.5 mt-3.5">
+            ${p.stack.map(tag => `<span class="px-2 py-0.5 rounded bg-alabaster border border-hairline font-mono text-[11px] text-ink">${tag}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-meta').textContent = `${p.period} · ${p.sector} · ${p.location}`;
+      document.getElementById('modal-title').textContent = `${p.client} — ${p.role}`;
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-ink leading-relaxed">${p.summary}</p>
+        <div>
+          <h4 class="font-mono text-xs uppercase text-muted mb-2">Key Deliverables &amp; Outcomes</h4>
+          <ul class="list-disc pl-5 space-y-1.5 text-ink">
+            ${p.deliverables.map(d => `<li>${d}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase text-muted mb-2">Technical Environment</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.stack.map(s => `<span class="px-2.5 py-1 rounded bg-alabaster border border-hairline font-mono text-xs text-ink">${s}</span>`).join('')}
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setCertTab(tab) {
+      currentCertTab = tab;
+      document.querySelectorAll('.cert-tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cert-tab') === tab;
+        btn.className = 'cert-tab-btn px-3.5 py-1.5 rounded-md transition-colors ' +
+          (active ? 'bg-ink text-white' : 'text-muted hover:text-ink');
+      });
+      renderCerts();
+    }
+
+    function renderCerts() {
+      const q = (document.getElementById('cert-search').value || '').toLowerCase().trim();
+      const container = document.getElementById('cert-content');
+
+      if (currentCertTab === 'certs') {
+        const cards = CERTIFICATIONS.map(c => {
+          const items = c.items.filter(i => !q || i.toLowerCase().includes(q) || c.vendor.toLowerCase().includes(q) || c.badge.toLowerCase().includes(q));
+          if (!items.length) return '';
+          return `
+            <div class="rounded-xl bg-white border border-hairline p-5 shadow-editorial print-break-inside-avoid">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline">
+                <h3 class="text-base font-semibold text-ink">${c.vendor}</h3>
+                <span class="font-mono text-[11px] font-medium text-crimsonDark bg-red-50 border border-red-200 px-2.5 py-0.5 rounded">${c.badge}</span>
+              </div>
+              <ul class="mt-3.5 space-y-2 text-sm text-muted">
+                ${items.map(i => `<li class="flex items-start gap-2"><span class="text-crimsonDark font-mono">▪</span><span>${i}</span></li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }).filter(Boolean);
+
+        container.innerHTML = cards.length
+          ? `<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">${cards.join('')}</div>`
+          : `<div class="rounded-xl bg-white border border-hairline p-8 text-center text-sm text-muted">No matching certifications.</div>`;
+      } else {
+        const cards = COURSES.map(c => {
+          const codes = c.codes.filter(code => !q || code.toLowerCase().includes(q) || c.track.toLowerCase().includes(q));
+          if (!codes.length) return '';
+          return `
+            <div class="rounded-xl bg-white border border-hairline p-5 shadow-editorial print-break-inside-avoid">
+              <h3 class="text-sm font-semibold text-ink mb-3">${c.track}</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${codes.map(code => `<span class="px-2.5 py-1 rounded bg-alabaster border border-hairline font-mono text-xs text-ink">${code}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        }).filter(Boolean);
+
+        container.innerHTML = cards.length
+          ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-5">${cards.join('')}</div>`
+          : `<div class="rounded-xl bg-white border border-hairline p-8 text-center text-sm text-muted">No matching courses.</div>`;
+      }
+    }
+
+    function renderReferences() {
+      document.getElementById('references-grid').innerHTML = REFERENCES.map(r => `
+        <div class="rounded-xl bg-white border border-hairline p-5 shadow-editorial print-break-inside-avoid">
+          <div class="font-mono text-xs uppercase tracking-wider text-crimsonDark mb-3">${r.sector}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${r.clients.map(client => `<span class="px-2.5 py-1 rounded-md bg-alabaster border border-hairline text-xs font-medium text-ink">${client}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateBrief() {
+      const type = document.getElementById('brief-type').value;
+      const region = document.getElementById('brief-region').value;
+      const org = document.getElementById('brief-org').value.trim() || 'Enterprise';
+      const timeline = document.getElementById('brief-timeline').value.trim() || 'TBD';
+      const notes = document.getElementById('brief-notes').value.trim();
+
+      const text = [
+        `MISSION BRIEF — Yassine Gazzah (SME)`,
+        `Type:         ${type}`,
+        `Organization: ${org}`,
+        `Delivery:     ${region}`,
+        `Timeline:     ${timeline}`,
+        `Scope:        ${notes}`
+      ].join('\n');
+
+      document.getElementById('brief-output').textContent = text;
+      const subject = encodeURIComponent(`[SME Inquiry] ${type} — ${org}`);
+      const body = encodeURIComponent(text);
+      document.getElementById('brief-mailto').href = `mailto:yassine.gazzah.yg@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    function copyText(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'absolute';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Copy failed — please copy manually');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyEmail() {
+      copyText('yassine.gazzah.yg@gmail.com', 'Email copied: yassine.gazzah.yg@gmail.com');
+    }
+
+    function copyBrief() {
+      copyText(document.getElementById('brief-output').textContent, 'Mission brief copied to clipboard');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    // Event Listeners
+    document.getElementById('project-search').addEventListener('input', renderProjects);
+    document.getElementById('project-sector').addEventListener('change', renderProjects);
+    document.getElementById('cert-search').addEventListener('input', renderCerts);
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Initial Render
+    renderSkillFilters();
+    renderSkills();
+    renderProjects();
+    renderCerts();
+    renderReferences();
+    updateBrief();
+  </script>
+</body>
+</html>
